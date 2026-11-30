@@ -27,7 +27,7 @@ static float textWidth (const juce::Font& f, const juce::String& s)
 }
 
 //==============================================================================
-LookAndFeel::LookAndFeel()
+lmui::LookAndFeel::LookAndFeel()
 {
     setColour (juce::TextEditor::backgroundColourId,      juce::Colour (0xff0a0908));
     setColour (juce::TextEditor::textColourId,            orange);
@@ -44,7 +44,7 @@ LookAndFeel::LookAndFeel()
     setColour (juce::PopupMenu::highlightedTextColourId,  juce::Colours::white);
 }
 
-void LookAndFeel::drawRotarySlider (juce::Graphics& g, int x, int y, int w, int h, float pos,
+void lmui::LookAndFeel::drawRotarySlider (juce::Graphics& g, int x, int y, int w, int h, float pos,
                                     float startAngle, float endAngle, juce::Slider&)
 {
     const float d = (float) juce::jmin (w, h) - 4.0f;
@@ -81,7 +81,7 @@ void LookAndFeel::drawRotarySlider (juce::Graphics& g, int x, int y, int w, int 
     g.fillEllipse (px - dr, py - dr, dr * 2.0f, dr * 2.0f);
 }
 
-void LookAndFeel::drawLinearSlider (juce::Graphics& g, int x, int y, int w, int h, float sliderPos,
+void lmui::LookAndFeel::drawLinearSlider (juce::Graphics& g, int x, int y, int w, int h, float sliderPos,
                                     float minPos, float maxPos, juce::Slider::SliderStyle style, juce::Slider& s)
 {
     if (style != juce::Slider::LinearVertical)
