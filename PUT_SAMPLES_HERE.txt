@@ -1,0 +1,3 @@
+Copy the LM 101 WAV files here (Kick1.wav, SnareDrum1.wav, Sst.wav, Chh.wav, Ohh.wav, Hitom.wav,
+Midtom.wav, Lotom.wav, Ride.wav, Crash.wav, Cabasa.wav, Tamb.wav, Conga.wav, Congal.wav,
+Cowb.wav, Clap.wav, Kick2.wav, SnareDrum2.wav, Linn_Bp.wav). They are embedded at build time.
