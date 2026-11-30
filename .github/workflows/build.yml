@@ -20,7 +20,7 @@ jobs:
 
       - name: List embedded samples
         shell: bash
-        run: ls -la Samples || echo "No Samples folder - modelled sounds only"
+        run: ls -la; ls -la Samples 2>/dev/null || true
 
       - name: Show toolchain
         shell: bash
@@ -44,7 +44,9 @@ jobs:
         run: |
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
-          & $iscc "/DAppVersion=${{ steps.ver.outputs.v }}" installer\LM101.iss
+          $iss = if (Test-Path installer\LM101.iss) { "installer\LM101.iss" } else { "LM101.iss" }
+          $root = (Get-Location).Path
+          & $iscc "/DAppVersion=${{ steps.ver.outputs.v }}" "/DRoot=$root" $iss
 
       - name: Zip plug-in
         shell: pwsh
