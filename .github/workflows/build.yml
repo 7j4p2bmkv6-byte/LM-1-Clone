@@ -22,8 +22,13 @@ jobs:
         shell: bash
         run: ls -la Samples || echo "No Samples folder - modelled sounds only"
 
+      - name: Show toolchain
+        shell: bash
+        run: cmake --version && (cmake --help | grep -i "visual studio" || true)
+
+      # No fixed generator version: CMake picks the newest Visual Studio installed on the runner
       - name: Configure
-        run: cmake -B build -G "Visual Studio 17 2022" -A x64
+        run: cmake -B build -A x64
 
       - name: Build
         run: cmake --build build --config Release --parallel
@@ -38,7 +43,7 @@ jobs:
         shell: pwsh
         run: |
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
-          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; }
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
           & $iscc "/DAppVersion=${{ steps.ver.outputs.v }}" installer\LM101.iss
 
       - name: Zip plug-in
